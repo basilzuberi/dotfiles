@@ -85,8 +85,10 @@
 
 ".local/bin/kubectx":
   type: archive-file
+  {{ $kubecolorArch := .chezmoi.arch -}}
+  {{ $kubectxArch := eq .chezmoi.arch "amd64" | ternary "x86_64" .chezmoi.arch -}}
   {{ $kubectxVersion := includeTemplate "get-github-latest-version" "ahmetb/kubectx" }}
-  url: "https://github.com/ahmetb/kubectx/releases/download/v{{ $kubectxVersion }}/kubectx_v{{ $kubectxVersion }}_linux_{{ .uname_arch }}.tar.gz"
+  url: "https://github.com/ahmetb/kubectx/releases/download/v{{ $kubectxVersion }}/kubectx_v{{ $kubectxVersion }}_linux_{{ $kubectxArch }}.tar.gz"
   path: kubectx
 
 ".oh-my-zsh/custom/plugins/my-completions/_kubectx.zsh":
@@ -94,8 +96,10 @@
   url: "https://github.com/ahmetb/kubectx/raw/v{{ $kubectxVersion }}/completion/_kubectx.zsh"
 
 ".local/bin/kubens":
+  {{ $kubecolorArch := .chezmoi.arch -}}
+  {{ $kubectxArch := eq .chezmoi.arch "amd64" | ternary "x86_64" .chezmoi.arch -}}
   type: archive-file
-  url: "https://github.com/ahmetb/kubectx/releases/download/v{{ $kubectxVersion }}/kubens_v{{ $kubectxVersion }}_linux_{{ .uname_arch }}.tar.gz"
+  url: "https://github.com/ahmetb/kubectx/releases/download/v{{ $kubectxVersion }}/kubens_v{{ $kubectxVersion }}_linux_{{ $kubectxArch }}.tar.gz"
   path: kubens
 
 ".oh-my-zsh/custom/plugins/my-completions/_kubens.zsh":
@@ -118,7 +122,8 @@
 ".volta/bin":
   type: archive
   {{ $voltaVersion := includeTemplate "get-github-latest-version" "volta-cli/volta" }}
-  url: "https://github.com/volta-cli/volta/releases/download/v{{ $voltaVersion }}/volta-{{ $voltaVersion }}-linux.tar.gz"
+  {{ $voltaArch := eq .chezmoi.arch "arm64" | ternary "-arm" "" -}}
+  url: "https://github.com/volta-cli/volta/releases/download/v{{ $voltaVersion }}/volta-{{ $voltaVersion }}-linux{{ $voltaArch }}.tar.gz"
 
 {{   if .is_gnome -}}
 ".local/share/nautilus-python/extensions/code-nautilus.py":
